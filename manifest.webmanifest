@@ -1,15 +1,11 @@
 {
-  "name": "자린굴비 - 생활비 관리",
+  "name": "자린굴비",
   "short_name": "자린굴비",
   "description": "내 돈에 맞춰 남은 날을 설계하는 생활비 관리 앱",
   "lang": "ko-KR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#ff7a1f",
-  "icons": [
-    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
-  ]
+  "theme_color": "#ff7a1f"
 }
