@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>자린굴비</title>
 <meta name="theme-color" content="#ff7a1f">
+<meta name="description" content="내 돈에 맞춰 남은 날을 설계하는 생활비 관리 앱, 자린굴비">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <style>
 :root{--bg:#fff;--ink:#1a1410;--or:#ff7a1f;--or2:#d9590a;--ye:#ffc93c;--ye2:#d9a000;--ln:#ece5dc;--pk:#fff3e6;--sb:#8a8178;--rd:#e5484d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -100,43 +103,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;z-index:90;background:var(--ink);color:var(--ye);font-size:22px;padding:6px 20px;border-radius:999px;animation:tst 1.7s forwards}
 @keyframes tst{0%{transform:translate(-50%,-40px);opacity:0}12%{transform:translate(-50%,0);opacity:1}82%{opacity:1}100%{transform:translate(-50%,-10px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* Full app views */
-.view-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:18px 0 14px}
-.view-head .h1{margin:0;font-size:25px}
-.mini-stat{background:var(--pk);border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin:10px 0}
-.field-label{display:block;font-size:13px;color:var(--sb);font-weight:700;margin:12px 0 4px}
-.form-card{background:#fff;border:2px solid var(--ln);border-radius:20px;padding:14px;margin:12px 0}
-.form-row{display:flex;gap:8px;align-items:center}
-.form-row .inp{margin-top:0;min-width:0}
-.form-row .btn{width:auto;min-width:88px;padding:0 14px;margin:8px 0 0}
-.action-small{border:1px solid var(--ln);background:#fff;border-radius:12px;padding:7px 10px;font-weight:800;color:var(--or2)}
-.item-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}
-.item-row:last-child{border-bottom:0}
-.item-main{flex:1;min-width:0}
-.item-main b{display:block;overflow-wrap:anywhere}
-.item-main small{color:var(--sb)}
-.item-price{font-family:'Do Hyeon',sans-serif;font-size:21px;white-space:nowrap}
-.pill-tag{display:inline-block;background:var(--pk);color:var(--or2);border-radius:99px;padding:3px 9px;font-size:11px;font-weight:900}
-.empty-state{text-align:center;padding:34px 16px;color:var(--sb)}
-.empty-state b{display:block;color:var(--ink);font-size:17px;margin:8px 0 4px}
-.checkline{display:flex;align-items:center;gap:10px}
-.checkline input{width:20px;height:20px;accent-color:var(--or)}
-.progress-line{height:9px;background:var(--ln);border-radius:99px;overflow:hidden;margin:9px 0}
-.progress-line i{display:block;height:100%;background:linear-gradient(90deg,var(--ye),var(--or));border-radius:99px}
-.report-hero{background:var(--ink);color:#fff;border-radius:22px;padding:20px;margin:14px 0}
-.report-hero .sbt{color:#c9bdb2}
-.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.report-grid .card{margin:0;padding:13px}
-.report-grid strong{display:block;font:26px 'Do Hyeon',sans-serif;color:var(--or2)}
-.bar-row{display:grid;grid-template-columns:64px 1fr 72px;gap:8px;align-items:center;margin:12px 0;font-size:13px}
-.bar-track{height:12px;border-radius:99px;background:var(--ln);overflow:hidden}
-.bar-track i{display:block;height:100%;background:var(--or);border-radius:99px}
-.profile-card{background:linear-gradient(145deg,#33200f,var(--ink));color:#fff;border-radius:22px;padding:20px;margin:14px 0}
-.profile-card .sbt{color:#c9bdb2}
-.danger-link{color:var(--rd);border:0;background:none;font-weight:800;padding:10px 0}
-@media(min-width:600px){#app{max-width:460px}}
-
 </style>
 </head>
 <body>
@@ -147,11 +113,18 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const W=n=>Math.round(n).toLocaleString('ko-KR'),DW='일월화수목금토',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const td=new Date();td.setHours(0,0,0,0);const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const STORE_KEY='jarin_gulbi_v2';
-const freshState=()=>({step:'splash',bud:300000,pick:add(td,8),cm:null,tab:0,adding:false,j:null,snd:true,start:300000,pp:0,xp:0,streak:0,last:'',onb:0,box:0,fx:0,pulse:0,fresh:-1,wk:{buy:2,hold:1,alt:0},ex:[{n:'교통비',d:'12/1',a:30000},{n:'동아리 회비',d:'12/5',a:20000},{n:'통신비',d:'12/7',a:10000}],plan:[],wish:[],history:[]});
-function loadState(){try{const raw=localStorage.getItem(STORE_KEY);if(!raw)return freshState();const v=JSON.parse(raw),d=freshState();return {...d,...v,pick:v.pick?new Date(v.pick):d.pick,cm:v.cm?new Date(v.cm):new Date((v.pick?new Date(v.pick):d.pick).getFullYear(),(v.pick?new Date(v.pick):d.pick).getMonth(),1),wk:{...d.wk,...v.wk},plan:Array.isArray(v.plan)?v.plan:[],wish:Array.isArray(v.wish)?v.wish:[],history:Array.isArray(v.history)?v.history:[],ex:Array.isArray(v.ex)?v.ex:d.ex};}catch(e){return freshState()}}
-let S=loadState();
-function persist(){try{const v={...S,j:null,adding:false,pick:S.pick.toISOString(),cm:S.cm.toISOString()};localStorage.setItem(STORE_KEY,JSON.stringify(v));}catch(e){console.warn('저장 공간을 사용할 수 없습니다.',e)}}
+let S={step:'splash',bud:300000,pick:add(td,8),cm:null,tab:0,adding:false,j:null,snd:true,start:1,pp:0,xp:0,streak:0,last:'',onb:0,box:0,fx:0,pulse:0,fresh:-1,wk:{buy:2,hold:1,alt:0},ex:[{n:'교통비',d:'12/1',a:30000},{n:'동아리 회비',d:'12/5',a:20000},{n:'통신비',d:'12/7',a:10000}]};
+// 기기 안에 예산과 기록을 저장해 새로고침 후에도 이어서 사용할 수 있어요.
+try {
+ const saved=JSON.parse(localStorage.getItem('jaringulbi-state')||'null');
+ if(saved && typeof saved==='object') {
+  S={...S,...saved};
+  S.pick=saved.pick?new Date(saved.pick):S.pick;
+  S.cm=saved.cm?new Date(saved.cm):new Date(S.pick.getFullYear(),S.pick.getMonth(),1);
+ }
+} catch(e) { console.warn('저장된 데이터를 불러오지 못했어요.',e); }
+const saveState=()=>{try{const copy={...S,j:null,adding:false,fx:0,pulse:0,fresh:-1};localStorage.setItem('jaringulbi-state',JSON.stringify(copy));}catch(e){console.warn('데이터 저장에 실패했어요.',e);}};
+S.cm=S.cm||new Date(S.pick.getFullYear(),S.pick.getMonth(),1);
 const days=()=>Math.max(1,Math.round((S.pick-td)/864e5)),fx=()=>S.ex.reduce((a,e)=>a+e.a,0),av=()=>S.bud-fx(),lim=()=>Math.max(0,Math.floor(av()/days()/100)*100);
 const hp=()=>Math.max(0,Math.min(1,av()/Math.max(1,S.start))),lv=()=>Math.floor(S.xp/100)+1,wkn=()=>S.wk.buy+S.wk.hold+S.wk.alt;
 const sp=(n,c='',w=0)=>`<img class="sp ${c}" src="${SP[n]}" alt="" ${w?`style="width:${w}px"`:''}>`;
@@ -176,7 +149,7 @@ function bud(){return `<div class="scr">${hd('예산 설정',1)}<div class="r2">
 <label class="fld"><small>남은 생활비</small><div class="r"><input id="bud" inputmode="numeric" value="${S.bud?W(S.bud):''}" oninput="onBud(this)"><span>원</span></div></label>
 <div class="chips">${[10000,50000,100000].map(n=>`<button class="chip" onclick="coinAdd(${n},this)">+${W(n)}</button>`).join('')}<button class="chip" onclick="S.bud=0;render()">지우기</button></div>
 <div class="foot"><button class="btn" ${S.bud>0?'':'disabled'} onclick="go('date')">다음</button></div></div>`}
-function onBud(el){S.bud=+el.value.replace(/\D/g,'')||0;el.value=S.bud?W(S.bud):'';persist();$('.foot .btn').disabled=!S.bud}
+function onBud(el){S.bud=+el.value.replace(/\D/g,'')||0;el.value=S.bud?W(S.bud):'';$('.foot .btn').disabled=!S.bud;saveState()}
 function coinAdd(n,b){const f=b.getBoundingClientRect(),t=$('.fld').getBoundingClientRect(),o=S.bud;S.bud+=n;snd('coin');vib(15);
  if(!RM)for(let i=0;i<5;i++){const c=document.createElement('i');c.className='coin';c.textContent='₩';c.style.cssText=`left:${f.left+f.width/2-11}px;top:${f.top}px`;document.body.appendChild(c);c.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${t.left+t.width*.6-f.left-f.width/2+i*8}px,${t.top+30-f.top}px) scale(.6)`,opacity:.3}],{duration:520+i*70,delay:i*50,easing:'cubic-bezier(.4,-.4,.6,1)',fill:'forwards'}).onfinish=()=>c.remove()}
  setTimeout(()=>{const el=$('#bud');if(!el)return;tw(o,S.bud,350,v=>el.value=W(v));hop($('.r2 .sp'));const fl=$('.fld');fl.classList.remove('pulse');void fl.offsetWidth;fl.classList.add('pulse');$('.foot .btn').disabled=false},420)}
@@ -199,44 +172,16 @@ function limit(){return `<div class="scr">${hd('오늘의 소비 한도')}<p cla
 <div class="foot"><button class="btn" onclick="go('home')">홈으로 가기</button></div></div>`}
 const TABS=[['홈','<path d="M4 11l8-7 8 7v9H4z"/>'],['장보기 플랜','<path d="M3 4h3l2.4 11h9.2l2-8H7"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>'],['보관함','<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>'],['구매 리포트','<path d="M5 20v-8M12 20V5M19 20v-12"/>'],['마이','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-6 15-6 16 0"/>']],TP=['','basket','list','chart','flag'];
 const mood=()=>{const h=hp();return h>.6?'base':h>.3?'think':h>0?'worry':'panic'};
-const moneyInput=(id,ph='금액(원)')=>`<input class="inp" id="${id}" inputmode="numeric" placeholder="${ph}" oninput="this.value=this.value.replace(/[^0-9]/g,'')">`;
-function nav(){return `<nav class="tab" aria-label="메뉴"><div>${TABS.map((t,i)=>`<button class="${i===S.tab?'on':''}" onclick="S.tab=${i};S.step='home';render();scrollTo(0,0)"><span>${ic(t[1])}</span>${t[0]}</button>`).join('')}</div></nav>`}
-function home(){const w=wkn(),h=hp();return `<div class="scr tb"><div class="top"><img src="${SP.logo}" alt="자린굴비"><div><span class="hud k">🔥 ${S.streak}</span><span class="hud">LV ${lv()}</span><button class="hud" style="border:0" aria-label="소리" onclick="S.snd=!S.snd;render()">${S.snd?'🔊':'🔇'}</button></div></div>
+function home(){let b;
+ if(S.tab)b=`<div class="mid">${sp(TP[S.tab],'fl',200)}<p class="h2">${TABS[S.tab][0]}</p><p class="sbt">이 화면은 다음 시안에서 만나요.</p></div>`;
+ else{const w=wkn(),h=hp();b=`<div class="top"><img src="${SP.logo}" alt="자린굴비"><div><span class="hud k">🔥 ${S.streak}</span><span class="hud">LV ${lv()}</span><button class="hud" style="border:0" aria-label="소리" onclick="S.snd=!S.snd;render()">${S.snd?'🔊':'🔇'}</button></div></div>
 <div class="stage"><div class="bub" id="bub">${h>.3?'오늘은 하모니마트가 빅세일 중이야!':'예산이 얼마 안 남았어… 조심하자!'}</div><button class="fb" aria-label="굴비 쓰다듬기" onclick="tapFish(this)">${sp(mood(),'fl',190)}</button></div>
 <div class="lim"><p class="sbt">오늘 쓸 수 있는 돈</p><div class="num"><span class="n">${W(lim())}</span><span class="u">원</span></div><div class="hpw">HP${hpb(h,h<=.3)}</div><p class="sbt">남은 ${days()}일 · 전체 가용 예산 ${W(av())}원</p><button class="lk" onclick="go('limit')">계산 근거 보기 ›</button></div>
 <button class="btn" onclick="S.j={st:'in',n:'',p:'',need:2};render()">구매 전 판단하기</button>
 <div class="card" style="margin-top:14px"><div class="it"><b>이번 주 퀘스트</b><span class="sbt">판단 5번 하기</span></div><div class="qb"><i style="width:${Math.min(100,w*20)}%"></i></div><div class="it"><span class="sbt">${Math.min(w,5)} / 5</span>${w>=5&&!S.box?'<button class="chip on" onclick="openBox(this)">🎁 보상 열기</button>':w>=5?'<span class="sbt">🏆 달성!</span>':'<span class="sbt">🎁 +50 XP</span>'}</div></div>
 <p class="h3">다가오는 예정 지출</p><div class="card" style="padding:6px 18px">${S.ex.length?S.ex.slice(0,3).map(e=>`<div class="rw"><span style="color:var(--sb)">${E(e.n)}${e.d?' · '+e.d:''}</span><b>${W(e.a)}원</b></div>`).join(''):'<p class="sbt" style="padding:8px 0">예정된 지출이 없어요.</p>'}</div>
-<p class="h3">이번 주 기록</p><div class="g3"><div><b>${S.wk.buy}건</b><small>구매</small></div><div class="h"><b>${S.wk.hold}건</b><small>보류</small></div><div class="a"><b>${S.wk.alt}건</b><small>대안</small></div></div>
-<div class="foot"><p class="sbt" style="text-align:center">오늘도 내 생활비에 맞춰 똑똑하게!</p></div></div>${nav()}`}
-function planView(){const total=S.plan.reduce((a,x)=>a+(+x.price||0)*(+x.qty||1),0),done=S.plan.filter(x=>x.done).length;return `<div class="scr tb"><div class="top"><b style="font-size:20px">🛒 장보기 플랜</b><span class="hud"> ${done}/${S.plan.length} 완료</span></div><div class="view-head"><div><h1 class="h1">이번 장보기,<br><span class="or">예산 안에서 계획해요</span></h1><p class="sbt">필요한 물건과 예상 금액을 미리 정리해요.</p></div>${sp('basket','fl',82)}</div>
-<div class="sum"><span>예상 장보기 금액</span><b>${W(total)}원</b></div><div class="progress-line"><i style="width:${Math.min(100,lim()?total/Math.max(1,lim())*100:0)}%"></i></div><p class="sbt">오늘 권장 한도 ${W(lim())}원 대비 ${lim()?Math.round(total/lim()*100):0}%</p>
-<div class="form-card"><b>장보기 항목 추가</b><label class="field-label">상품명</label><input class="inp" id="pn" placeholder="예: 우유, 계란, 생수"><div class="form-row"><div style="flex:1"><label class="field-label">예상 가격</label>${moneyInput('pp','가격(원)')}</div><div style="width:88px"><label class="field-label">수량</label><input class="inp" id="pq" type="number" min="1" value="1"></div></div><button class="btn" style="margin-top:14px" onclick="addPlan()">장보기 목록에 추가</button></div>
-${S.plan.length?`<div class="card"><div class="it"><b>장보기 목록</b><button class="action-small" onclick="clearDonePlan()">완료 항목 정리</button></div>${S.plan.map((x,i)=>`<div class="item-row"><label class="checkline"><input type="checkbox" ${x.done?'checked':''} onchange="togglePlan(${i},this.checked)"></label><div class="item-main"><b style="${x.done?'text-decoration:line-through;color:var(--sb)':''}">${E(x.name)}</b><small>${x.qty}개 · ${W(x.price)}원/개</small></div><div class="item-price">${W(x.price*x.qty)}원</div><button class="x" onclick="removePlan(${i})">×</button></div>`).join('')}</div>`:`<div class="card empty-state">${sp('basket','',90)}<b>아직 장보기 목록이 없어요</b>필요한 물건을 추가해 보세요.</div>`}
-<div class="foot"><button class="btn w" onclick="S.tab=2;render()">사고 싶은 물건 보관함 보기</button></div></div>${nav()}`}
-function wishView(){return `<div class="scr tb"><div class="top"><b style="font-size:20px">🔖 보관함</b><span class="hud">${S.wish.length}개 저장</span></div><div class="view-head"><div><h1 class="h1">사고 싶은 물건,<br><span class="or">잠깐 보관해요</span></h1><p class="sbt">바로 구매하지 않고 다시 생각할 시간을 가져요.</p></div>${sp('list','fl',82)}</div>
-<div class="form-card"><b>관심 상품 저장</b><label class="field-label">상품명</label><input class="inp" id="wn" placeholder="예: 무선 이어폰"><label class="field-label">예상 가격</label>${moneyInput('wp','가격(원)')}<label class="field-label">필요도</label><select class="inp" id="wneed"><option value="1">낮음 · 없어도 괜찮아요</option><option value="2" selected>보통 · 있으면 좋아요</option><option value="3">높음 · 꼭 필요해요</option></select><button class="btn" style="margin-top:14px" onclick="addWish()">보관함에 저장</button></div>
-${S.wish.length?`<div class="card"><b>저장한 상품</b>${S.wish.map((x,i)=>`<div class="item-row"><div class="item-main"><b>${E(x.name)}</b><small>필요도 ${['','낮음','보통','높음'][x.need]} · ${new Date(x.created).toLocaleDateString('ko-KR')}</small></div><div class="item-price">${W(x.price)}원</div><div style="display:grid;gap:5px"><button class="action-small" onclick="wishToPlan(${i})">장보기</button><button class="x" onclick="removeWish(${i})">삭제</button></div></div>`).join('')}</div>`:`<div class="card empty-state">${sp('list','',90)}<b>보관한 상품이 없어요</b>사고 싶은 물건을 저장해 두면 충동구매를 줄일 수 있어요.</div>`}
-<div class="foot"><p class="sbt" style="text-align:center">하루만 더 생각해 보는 것도 좋은 소비예요.</p></div></div>${nav()}`}
-function reportView(){const h=S.history,buys=h.filter(x=>x.kind==='buy'),holds=h.filter(x=>x.kind==='hold'),alts=h.filter(x=>x.kind==='alt'),spent=buys.reduce((a,x)=>a+x.amount,0),saved=holds.reduce((a,x)=>a+x.amount,0),max=Math.max(1,...buys.map(x=>x.amount));const recent=[...h].reverse().slice(0,8);return `<div class="scr tb"><div class="top"><b style="font-size:20px">📊 구매 리포트</b><span class="hud">${new Date().getMonth()+1}월</span></div><div class="view-head"><div><h1 class="h1">나의 소비 습관을<br><span class="or">한눈에 확인해요</span></h1><p class="sbt">구매 판단 기록을 모아 보여드려요.</p></div>${sp('chart','fl',82)}</div>
-<div class="report-hero"><p class="sbt">기록된 구매 금액</p><div class="num" style="font-size:42px">${W(spent)}<span class="u">원</span></div><p class="sbt">구매 ${buys.length}건 · 보류 ${holds.length}건 · 대안 ${alts.length}건</p></div>
-<div class="report-grid"><div class="card"><small class="sbt">구매</small><strong>${buys.length}건</strong><small>${W(spent)}원</small></div><div class="card"><small class="sbt">보류</small><strong>${holds.length}건</strong><small>${W(saved)}원 지킴</small></div><div class="card"><small class="sbt">대안 선택</small><strong>${alts.length}건</strong><small>더 나은 선택 탐색</small></div><div class="card"><small class="sbt">누적 경험치</small><strong>${S.xp} XP</strong><small>현재 LV ${lv()}</small></div></div>
-<div class="card" style="margin-top:14px"><b>구매 금액 비교</b>${buys.length?buys.slice(-6).map(x=>`<div class="bar-row"><span>${E(x.name).slice(0,8)}</span><div class="bar-track"><i style="width:${Math.max(3,x.amount/max*100)}%"></i></div><b style="text-align:right">${W(x.amount)}원</b></div>`).join(''):'<p class="sbt" style="padding:18px 0">아직 구매 기록이 없어요. 홈에서 구매 판단을 완료해 보세요.</p>'}</div>
-<div class="card"><b>최근 판단 기록</b>${recent.length?recent.map(x=>`<div class="item-row"><div class="item-main"><b>${E(x.name)}</b><small>${new Date(x.date).toLocaleDateString('ko-KR')}</small></div><span class="pill-tag">${{buy:'구매',hold:'보류',alt:'대안'}[x.kind]}</span><div class="item-price">${W(x.amount)}원</div></div>`).join(''):'<div class="empty-state">아직 기록이 없어요.</div>'}</div></div>${nav()}`}
-function myView(){return `<div class="scr tb"><div class="top"><b style="font-size:20px">👤 마이페이지</b><button class="hud" onclick="S.snd=!S.snd;render()">${S.snd?'🔊 소리 켜짐':'🔇 소리 꺼짐'}</button></div><div class="profile-card"><div class="r2"><div><p class="sbt">자린굴비 레벨</p><div class="num" style="font-size:48px">${lv()}<span class="u">LV</span></div><b>${S.xp} XP</b></div>${sp('proud','fl',116)}</div><div class="progress-line" style="background:#4a3f35"><i style="width:${S.xp%100}%"></i></div><p class="sbt">다음 레벨까지 ${100-S.xp%100} XP</p></div>
-<div class="card"><b>나의 예산 정보</b><label class="field-label">남은 생활비</label><input class="inp" id="mbud" inputmode="numeric" value="${S.bud}" oninput="this.value=this.value.replace(/[^0-9]/g,'')"><label class="field-label">다음 생활비 수령일</label><input class="inp" id="mpick" type="date" value="${S.pick.toISOString().slice(0,10)}"><button class="btn" style="margin-top:14px" onclick="saveProfile()">예산 정보 저장</button><div class="mini-stat"><span>예정 지출 합계</span><b>${W(fx())}원</b></div><div class="mini-stat"><span>현재 가용 예산</span><b>${W(av())}원</b></div></div>
-<div class="card"><b>앱 정보</b><div class="rw"><span>이번 주 소비 판단</span><b>${wkn()}회</b></div><div class="rw"><span>연속 기록</span><b>${S.streak}일</b></div><div class="rw"><span>보관함 상품</span><b>${S.wish.length}개</b></div><div class="rw"><span>장보기 항목</span><b>${S.plan.length}개</b></div></div>
-<div class="card"><b>데이터 관리</b><p class="sbt" style="margin:8px 0">현재 데이터는 이 브라우저에 저장돼요. 다른 기기와 자동 동기화되지는 않아요.</p><button class="danger-link" onclick="if(confirm('모든 앱 데이터를 초기화할까요? 복구할 수 없어요.'))resetApp()">모든 데이터 초기화</button></div></div>${nav()}`}
-function addPlan(){const name=$('#pn').value.trim(),price=+$('#pp').value,qty=Math.max(1,+$('#pq').value||1);if(!name||!price){toast('상품명과 가격을 입력해 주세요.');return}S.plan.push({name,price,qty,done:false,id:Date.now()});persist();snd('coin');render()}
-function togglePlan(i,v){S.plan[i].done=v;persist();render()}
-function removePlan(i){S.plan.splice(i,1);persist();render()}
-function clearDonePlan(){S.plan=S.plan.filter(x=>!x.done);persist();render()}
-function addWish(){const name=$('#wn').value.trim(),price=+$('#wp').value,need=+$('#wneed').value;if(!name||!price){toast('상품명과 가격을 입력해 주세요.');return}S.wish.unshift({name,price,need,created:new Date().toISOString()});persist();snd('coin');render()}
-function wishToPlan(i){const x=S.wish.splice(i,1)[0];S.plan.push({name:x.name,price:x.price,qty:1,done:false,id:Date.now()});persist();toast('장보기 플랜으로 옮겼어요.');render()}
-function removeWish(i){S.wish.splice(i,1);persist();render()}
-function saveProfile(){const b=+$('#mbud').value,p=$('#mpick').value;if(!b||!p){toast('생활비와 수령일을 확인해 주세요.');return}S.bud=b;S.pick=new Date(p+'T00:00:00');S.cm=new Date(S.pick.getFullYear(),S.pick.getMonth(),1);S.start=Math.max(1,av());persist();toast('예산 정보를 저장했어요.');render()}
-function resetApp(){localStorage.removeItem(STORE_KEY);S=freshState();S.cm=new Date(S.pick.getFullYear(),S.pick.getMonth(),1);render()}
-function tabScreen(){return [home,planView,wishView,reportView,myView][S.tab]()}
+<p class="h3">이번 주 기록</p><div class="g3"><div><b>${S.wk.buy}건</b><small>구매</small></div><div class="h"><b>${S.wk.hold}건</b><small>보류</small></div><div class="a"><b>${S.wk.alt}건</b><small>대안</small></div></div>`}
+ return `<div class="scr tb">${b}</div><nav class="tab" aria-label="메뉴"><div>${TABS.map((t,i)=>`<button class="${i===S.tab?'on':''}" onclick="S.tab=${i};render()"><span>${ic(t[1])}</span>${t[0]}</button>`).join('')}</div></nav>`}
 const SAY=['오늘도 똑똑하게 쓰자!','사기 전에 나한테 물어봐~','한도 안이면 사도 괜찮아!','보류도 멋진 선택이야!','나 쓰다듬으면 간지러워!'],POSE=['cheer','wink','surprise','proud','sleep','think'];
 function tapFish(b){const i=b.querySelector('img'),o=i.src;i.src=SP[POSE[Math.random()*POSE.length|0]];hop(i);snd('coin');vib(12);$('#bub').textContent=SAY[Math.random()*SAY.length|0];const r=i.getBoundingClientRect();boom(r.left+r.width/2,r.top+30,14);setTimeout(()=>{i.src=o},1400)}
 function openBox(b){S.box=1;const r=b.getBoundingClientRect();boom(r.left+r.width/2,r.top,60);snd('win');gain(50);render()}
@@ -255,16 +200,15 @@ function judgeGo(){const p=+S.j.p;if(!p)return $('#jp').focus();S.j.st='scan';re
  setTimeout(()=>{clearInterval(iv);if(!S.j)return;const a=av()-p,d=p/(lim()||1),bm={1:.5,2:1,3:2}[S.j.need];let v,m;
  if(a<0){v='hold';m='수령일 전에 돈이 모자라요!'}else if(d<=bm){v='buy';m='하루 한도 안이에요. 사도 좋아요!'}else if(d<=bm+2){v='alt';m='살 수는 있어요. 대안도 볼까요?'}else{v='hold';m='HP가 크게 깎여요. 더 고민해 봐요.'}
  S.j.r={p,a,d,v,m,hn:hp(),ha:Math.max(0,a/S.start)};S.j.st='res';S.j.fx=1;render()},1700)}
-function rec(k){const r=S.j.r,xp={buy:10,hold:25,alt:15}[k],name=S.j.n||'이 물건';S.wk[k]++;if(k==='buy')S.bud=Math.max(0,S.bud-r.p);const t=td.toLocaleDateString('sv');if(S.last!==t){S.last=t;S.streak++}
- S.history.push({kind:k,name,amount:r.p,date:new Date().toISOString()});S.j={st:'done',done:{k,xp,p:r.p},fx:1};gain(xp);persist();render()}
-function render(dir=''){const y=scrollY;persist();const page=S.step==='home'?tabScreen():({splash,bud,date,ex,limit})[S.step]();$('#app').innerHTML=`<div class="pg ${dir}">${page}</div>`+(S.j?sheet():'');if(!dir)scrollTo(0,y);after()}
+function rec(k){const r=S.j.r,xp={buy:10,hold:25,alt:15}[k];S.wk[k]++;if(k==='buy')S.bud-=r.p;const t=td.toLocaleDateString('sv');if(S.last!==t){S.last=t;S.streak++}
+ S.j={st:'done',done:{k,xp,p:r.p},fx:1};gain(xp);render()}
+function render(dir=''){saveState();const y=scrollY;$('#app').innerHTML=`<div class="pg ${dir}">${({splash,bud,date,ex,limit,home})[S.step]()}</div>`+(S.j?sheet():'');if(!dir)scrollTo(0,y);after()}
 function after(){const t={bud:1,date:2,ex:3}[S.step]||0,b=$('.pgb i');
  if(b){requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.width=t/3*100+'%';$('.av').style.left=t/3*100+'%'}));S.pp=t}
  if(S.pulse){S.pulse=0;hop($('.r2 .sp'));const n=$('.note');n&&n.classList.add('pop');snd('coin')}
  if(S.fx&&S.step==='limit'){S.fx=0;const n=$('.num .n');setTimeout(()=>{if(S.step!=='limit')return;tw(0,lim(),1200,v=>n.textContent=W(v))},800);setTimeout(()=>{if(S.step!=='limit')return;const r=$('.rc').getBoundingClientRect();boom(r.left+r.width/2,r.top+30);snd('win');hop($('.scr>.sp'));if(!S.onb){S.onb=1;gain(30)}},2100)}
  const j=S.j;if(j&&j.fx){j.fx=0;if(j.st==='res')setTimeout(()=>{const f=$('#hpf');if(!f)return;f.style.width=j.r.ha*100+'%';if(j.r.ha<=.3)f.classList.add('lo');snd(j.r.a<0?'bad':'hit');vib(30);hop($('.sh .sp'))},500);
   if(j.st==='done'){snd('win');setTimeout(()=>boom(innerWidth/2,innerHeight/2-40,j.done.k==='hold'?70:40),150)}}}
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 render();
 </script>
 </body>
